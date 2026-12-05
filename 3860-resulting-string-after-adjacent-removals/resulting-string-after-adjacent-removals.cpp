@@ -5,16 +5,25 @@ public:
     }
 
     string resultingString(string s) {
-        string ans = "";
+        stack<char> st;
 
         for (char c : s) {
-            if (!ans.empty() && check(ans.back(), c)) {
-                ans.pop_back();
+            if (!st.empty() && check(st.top(), c)) {
+                st.pop();
             }
             else {
-                ans.push_back(c);
+                st.push(c);
             }
         }
+
+        string ans = "";
+
+        while (!st.empty()) {
+            ans += st.top();
+            st.pop();
+        }
+
+        reverse(ans.begin(), ans.end());
 
         return ans;
     }
