@@ -1,21 +1,24 @@
 class Solution {
 public:
     long long maxProduct(vector<int>& nums) {
-        bool neg = false;
-        for(int i :nums){
-            if(i<0&&neg){
-                neg = false;
-            }
-            else if(i<0&&!neg){
-                neg = true;
+        int mx1 = INT_MIN, mx_idx = 0;
+
+        for (int i = 0; i < nums.size(); i++) {
+            if (mx1 < abs(nums[i])) {
+                mx1 = abs(nums[i]);
+                mx_idx = i;
             }
         }
-        vector<int>ans;
-        for(int i :nums){
-            ans.push_back(abs(i));
+
+        nums.erase(nums.begin() + mx_idx);
+
+        int mx2 = INT_MIN;
+
+        for (int i = 0; i < nums.size(); i++) {
+            mx2 = max(mx2, abs(nums[i]));
         }
-        sort(ans.begin(),ans.end(),greater<int>());
-        long long product = 1LL*ans[0]*ans[1]*10*10*10*10*10;
-        return product;
+
+        long long ans = 1LL * mx1 * mx2 * 100000;
+        return ans;
     }
 };
