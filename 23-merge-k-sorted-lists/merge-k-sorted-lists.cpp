@@ -11,24 +11,38 @@
 class Solution {
 public:
     ListNode* mergeKLists(vector<ListNode*>& lists) {
-        vector<int> v;
+
+        priority_queue<
+            pair<int, ListNode*>,
+            vector<pair<int, ListNode*>>,
+            greater<pair<int, ListNode*>>
+        > pq;
 
         for (auto head : lists) {
-            while (head != NULL) {
-                v.push_back(head->val);
-                head = head->next;
+            if (head != NULL) {
+                pq.push({head->val, head});
             }
         }
 
-        sort(v.begin(), v.end());
-
         ListNode dummy(0);
-        ListNode* temp = &dummy;
+        ListNode* tail = &dummy;
 
-        for (int x : v) {
-            temp->next = new ListNode(x);
-            temp = temp->next;
+        while (!pq.empty()) {
+
+            auto curr = pq.top();
+            pq.pop();
+
+            ListNode* node = curr.second;
+
+            tail->next = node;
+            tail = tail->next;
+
+            if (node->next != NULL) {
+                pq.push({node->next->val, node->next});
+            }
         }
+
+        tail->next = NULL;
 
         return dummy.next;
     }
