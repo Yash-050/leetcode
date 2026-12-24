@@ -1,26 +1,39 @@
 class Solution {
 public:
     int lastStoneWeight(vector<int>& stones) {
-        priority_queue<int> pq;
+        int freq[1001] = {0};
+        int mx = 0;
 
         for (int x : stones) {
-            pq.push(x);
+            freq[x]++;
+            mx = max(mx, x);
         }
 
-        while (pq.size() > 1) {
-            int x = pq.top();
-            pq.pop();
+        int i = mx;
 
-            int y = pq.top();
-            pq.pop();
+        while (i > 0) {
+            if (freq[i] == 0) {
+                i--;
+                continue;
+            }
 
-            if (x != y) {
-                pq.push(x - y);
+            freq[i]--;
+
+            int j = i;
+
+            while (j > 0 && freq[j] == 0) {
+                j--;
+            }
+
+            if (j == 0) return i;
+
+            freq[j]--;
+
+            if (i != j) {
+                freq[i - j]++;
             }
         }
 
-        if (pq.empty()) return 0;
-
-        return pq.top();
+        return 0;
     }
 };
