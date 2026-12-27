@@ -11,32 +11,37 @@
 class Solution {
 public:
     ListNode* mergeKLists(vector<ListNode*>& lists) {
-        ListNode* ans = nullptr;
-        ListNode* tail = nullptr;
 
-        priority_queue<int, vector<int>, greater<int>> pq;
+        priority_queue<pair<int, ListNode*>, vector<pair<int, ListNode*>>,
+                       greater<pair<int, ListNode*>>>
+            pq;//defined for keeping pair and value in the proiority queue
 
-        for (ListNode* i : lists) {
-            while (i != NULL) {
-                pq.push(i->val);
-                i = i->next;
+        for (auto head : lists) {
+            if (head != NULL) {
+                pq.push({head->val, head});//pshed head value 
             }
         }
+
+        ListNode dummy(0);
+        ListNode* tail = &dummy;//maintaing last part 
 
         while (!pq.empty()) {
-            ListNode* node = new ListNode(pq.top());
+
+            auto curr = pq.top();
             pq.pop();
 
-            if (ans == nullptr) {
-                ans = node;
-                tail = node;
-            }
-            else {
-                tail->next = node;
-                tail = node;
+            ListNode* node = curr.second;
+
+            tail->next = node;
+            tail = tail->next;
+
+            if (node->next != NULL) {
+                pq.push({node->next->val, node->next});
             }
         }
 
-        return ans;
+        tail->next = NULL;
+
+        return dummy.next;
     }
 };
